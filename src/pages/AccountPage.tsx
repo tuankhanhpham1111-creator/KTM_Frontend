@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import EmptyState from "../components/common/EmptyState";
+import CustomerOrderCard from "../components/common/CustomerOrderCard";
 import { useAuth } from "../context/useAuth";
 import type { Order } from "../types/Order";
-import { formatPrice } from "../utils/formatPrice";
+import { readOrders } from "../services/orderService";
 
 export default function AccountPage() {
   const { customer, isCustomerLoggedIn, updateCustomerProfile, logout } =
@@ -16,15 +17,10 @@ export default function AccountPage() {
   const [savedNotice, setSavedNotice] = useState(false);
 
   // Tái sử dụng dữ liệu đơn hàng giống OrdersPage của nhóm
-  const [orders] = useState<Order[]>(() => {
-    try {
-      return JSON.parse(
-        localStorage.getItem("seoul-bite-orders") ?? "[]",
-      ) as Order[];
-    } catch {
-      return [];
-    }
-  });
+  const [orders] = useState<Order[]>(readOrders);
+  const customerOrders = customer
+    ? orders.filter((order) => order.customerId === customer.id)
+    : [];
 
   useEffect(() => {
     if (customer) {
@@ -147,52 +143,22 @@ export default function AccountPage() {
               <div className="bg-white border rounded-4 p-4 shadow-sm">
                 <div className="d-flex align-items-center justify-content-between mb-3">
                   <h2 className="h5 fw-bold mb-0">
-                    Lịch sử đơn hàng ({orders.length})
+                    Lịch sử đơn hàng ({customerOrders.length})
                   </h2>
                   <Link to="/orders" className="small text-decoration-none">
                     Xem trang đơn hàng
                   </Link>
                 </div>
 
-                {orders.length === 0 ? (
+                {customerOrders.length === 0 ? (
                   <EmptyState
                     title="Chưa có đơn hàng nào"
                     message="Bạn chưa đặt món nào trên Seoul Bite."
                   />
                 ) : (
                   <div className="d-grid gap-3">
-                    {orders.map((order) => (
-                      <article className="order-card" key={order.id}>
-                        <div className="d-flex align-items-start justify-content-between gap-2 flex-wrap">
-                          <div>
-                            <span className="small text-secondary">Mã đơn</span>
-                            <h3 className="h6 fw-bold mt-1 mb-0">
-                              #{order.id}
-                            </h3>
-                          </div>
-                          <span className="order-status">{order.status}</span>
-                        </div>
-
-                        <div className="d-flex flex-wrap justify-content-between gap-2 small text-secondary mt-2">
-                          <span>
-                            {new Date(order.createdAt).toLocaleString("vi-VN")}
-                          </span>
-                          <span>
-                            {order.items.reduce(
-                              (count, item) => count + item.quantity,
-                              0,
-                            )}{" "}
-                            món
-                          </span>
-                          <strong className="text-dark">
-                            {formatPrice(order.total)}
-                          </strong>
-                        </div>
-
-                        <div className="small text-secondary mt-2">
-                          Giao đến: {order.address}
-                        </div>
-                      </article>
+                    {customerOrders.map((order) => (
+                      <CustomerOrderCard key={order.id} order={order} />
                     ))}
                   </div>
                 )}

@@ -26,6 +26,7 @@ export interface AuthContextValue {
   loginCustomer: (
     username: string,
     password: string,
+    rememberMe?: boolean,
   ) => { ok: boolean; message?: string };
   registerCustomer: (payload: {
     name: string;
@@ -33,10 +34,19 @@ export interface AuthContextValue {
     password: string;
     phone?: string;
     address?: string;
+    rememberMe?: boolean;
   }) => { ok: boolean; message?: string };
   updateCustomerProfile: (
     payload: Pick<CustomerUser, "name" | "phone" | "address">,
   ) => void;
+  changeCustomerPassword: (
+    currentPassword: string,
+    newPassword: string,
+  ) => { ok: boolean; message?: string };
+  changeAdminPassword: (
+    currentPassword: string,
+    newPassword: string,
+  ) => { ok: boolean; message?: string };
 }
 
 // [GIỮ NGUYÊN] Khởi tạo AuthContext gốc

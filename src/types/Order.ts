@@ -5,6 +5,7 @@ export type PaymentMethod = 'cod' | 'wallet' | 'card'
 
 export interface Order {
   id: string
+  customerId?: string
   items: CartItem[]
   subtotal: number
   deliveryFee: number

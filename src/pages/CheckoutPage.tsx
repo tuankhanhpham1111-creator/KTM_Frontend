@@ -1,10 +1,12 @@
 // [GIỮ NGUYÊN] Các import gốc của CheckoutPage
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import EmptyState from "../components/common/EmptyState";
+import PageHero from "../components/common/PageHero";
 import { useCart } from "../context/useCart";
 import type { CheckoutForm } from "../types/CheckoutForm";
 import type { Order } from "../types/Order";
+import { saveOrder } from "../services/orderService";
 import { formatPrice } from "../utils/formatPrice";
 
 // [THÊM MỚI] Import useAuth để lấy thông tin khách hàng đã lưu ở /account
@@ -74,6 +76,7 @@ function CheckoutPage() {
     }
     const order: Order = {
       id: `ORD${Date.now().toString().slice(-6)}`,
+      customerId: customer!.id,
       items,
       subtotal,
       deliveryFee,
@@ -87,13 +90,7 @@ function CheckoutPage() {
       paymentMethod: form.paymentMethod,
     };
     try {
-      const savedOrders = JSON.parse(
-        localStorage.getItem("seoul-bite-orders") ?? "[]",
-      ) as Order[];
-      localStorage.setItem(
-        "seoul-bite-orders",
-        JSON.stringify([order, ...savedOrders]),
-      );
+      saveOrder(order);
       clearCart();
       setError("");
       setSuccess(true);
@@ -116,17 +113,17 @@ function CheckoutPage() {
       </section>
     );
 
+  if (!isCustomerLoggedIn) {
+    return <Navigate to="/login" replace state={{ from: "/checkout" }} />;
+  }
+
   return (
     <>
-      <section className="page-hero">
-        <div className="container-wide">
-          <span className="eyebrow">Chỉ còn một bước</span>
-          <h1 className="page-title">Thông tin giao hàng</h1>
-          <p className="section-copy mb-0">
-            Bếp sẽ bắt đầu chuẩn bị ngay sau khi bạn đặt món.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Chỉ còn một bước"
+        title="Thông tin giao hàng"
+        description="Bếp sẽ bắt đầu chuẩn bị ngay sau khi bạn đặt món."
+      />
       <section className="section-pad">
         <div className="container-wide">
           {success && (
@@ -203,34 +200,17 @@ function CheckoutPage() {
                 </div>
                 <fieldset className="mb-4">
                   <legend className="form-label">Phương thức thanh toán</legend>
-                  <div className="d-grid gap-2">
-                    {[
-                      ["cod", "Thanh toán khi nhận hàng"],
-                      ["wallet", "Ví điện tử"],
-                      ["card", "Thẻ ngân hàng"],
-                    ].map(([value, label]) => (
-                      <label
-                        className="form-check border rounded-3 p-3 ps-5"
-                        key={value}
-                      >
-                        <input
-                          className="form-check-input"
-                          type="radio"
-                          name="payment"
-                          value={value}
-                          checked={form.paymentMethod === value}
-                          onChange={(event) =>
-                            setForm({
-                              ...form,
-                              paymentMethod: event.target
-                                .value as CheckoutForm["paymentMethod"],
-                            })
-                          }
-                        />
-                        {label}
-                      </label>
-                    ))}
-                  </div>
+                  <label className="form-check border rounded-3 p-3 ps-5">
+                    <input
+                      className="form-check-input"
+                      type="radio"
+                      name="payment"
+                      value="cod"
+                      checked
+                      readOnly
+                    />
+                    Thanh toán khi nhận hàng
+                  </label>
                 </fieldset>
                 {error && (
                   <p className="text-danger" role="alert">

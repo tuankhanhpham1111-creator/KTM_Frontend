@@ -1,20 +1,171 @@
 {
   "products": [
-    { "id": "tteokbokki-classic", "name": "Tteokbokki truyền thống", "description": "Bánh gạo dai mềm trong sốt gochujang cay ngọt chuẩn vị Seoul.", "price": 59000, "image": "https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=900&q=85", "category": "tteokbokki", "rating": 4.9, "featured": true, "spicyLevel": 2 },
-    { "id": "kimbap-bulgogi", "name": "Kimbap bò Bulgogi", "description": "Cơm cuộn rong biển với bò Bulgogi, trứng và rau củ tươi.", "price": 69000, "image": "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=900&q=85", "category": "kimbap", "rating": 4.8, "featured": true, "spicyLevel": 0 },
-    { "id": "chicken-yangnyeom", "name": "Gà sốt cay Yangnyeom", "description": "Gà giòn phủ sốt cay ngọt đặc trưng, rắc mè rang thơm lừng.", "price": 99000, "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=85", "category": "chicken", "rating": 4.9, "featured": true, "spicyLevel": 2 },
-    { "id": "bibimbap", "name": "Cơm trộn Bibimbap", "description": "Cơm nóng, rau củ theo mùa, trứng lòng đào và sốt gochujang.", "price": 85000, "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85", "category": "rice", "rating": 4.8, "featured": true, "spicyLevel": 1 },
-    { "id": "tteokbokki-cheese", "name": "Tteokbokki phô mai", "description": "Bánh gạo cay phủ lớp phô mai kéo sợi béo thơm.", "price": 75000, "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85", "category": "tteokbokki", "rating": 4.8, "featured": true, "spicyLevel": 2 },
-    { "id": "jajangmyeon", "name": "Mì tương đen Jajangmyeon", "description": "Mì sợi dai trộn sốt tương đen đậm vị và thịt heo mềm.", "price": 89000, "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85", "category": "noodles", "rating": 4.7, "featured": true, "spicyLevel": 0 },
-    { "id": "kimbap-tuna", "name": "Kimbap cá ngừ", "description": "Cá ngừ trộn mayo cuộn cùng cơm dẻo và rau củ giòn tươi.", "price": 62000, "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=85", "category": "kimbap", "rating": 4.6, "spicyLevel": 0 },
-    { "id": "chicken-honey", "name": "Gà sốt mật ong", "description": "Gà rán vàng giòn áo sốt mật ong tỏi nhẹ nhàng, thơm dịu.", "price": 99000, "image": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85", "category": "chicken", "rating": 4.8, "spicyLevel": 0 },
-    { "id": "ramyeon-seafood", "name": "Mì cay hải sản", "description": "Mì Hàn Quốc với tôm, mực và nước dùng cay thơm nóng hổi.", "price": 79000, "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85", "category": "noodles", "rating": 4.7, "spicyLevel": 3 },
-    { "id": "bulgogi-rice", "name": "Cơm bò Bulgogi", "description": "Thịt bò ướp lê Hàn xào mềm, ăn kèm cơm trắng và kimchi.", "price": 89000, "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85", "category": "rice", "rating": 4.7, "spicyLevel": 0 },
-    { "id": "mandu", "name": "Mandu nhân thịt", "description": "Há cảo Hàn Quốc hấp mềm với nhân thịt heo và rau củ.", "price": 55000, "image": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85", "category": "snack", "rating": 4.6, "spicyLevel": 0 },
-    { "id": "fishcake", "name": "Chả cá Busan", "description": "Chả cá xiên kiểu Busan trong nước dùng thanh ngọt.", "price": 45000, "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85", "category": "snack", "rating": 4.5, "spicyLevel": 0 },
-    { "id": "potato-cheese", "name": "Khoai tây lắc phô mai", "description": "Khoai tây vàng giòn lắc bột phô mai thơm béo.", "price": 39000, "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85", "category": "snack", "rating": 4.6, "spicyLevel": 0 },
-    { "id": "banana-milk", "name": "Sữa chuối Hàn Quốc", "description": "Sữa chuối mát lạnh, vị ngọt dịu thân quen từ Seoul.", "price": 29000, "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=900&q=85", "category": "drinks", "rating": 4.8, "spicyLevel": 0 },
-    { "id": "sikhye", "name": "Nước gạo Sikhye", "description": "Thức uống gạo truyền thống thanh mát, dùng ngon khi ướp lạnh.", "price": 32000, "image": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85", "category": "drinks", "rating": 4.5, "spicyLevel": 0 },
-    { "id": "kimchi", "name": "Kimchi cải thảo", "description": "Kimchi lên men vừa vị, giòn thơm và chuẩn phong cách Hàn.", "price": 35000, "image": "https://images.unsplash.com/photo-1583224994279-096be3c706f0?auto=format&fit=crop&w=900&q=85", "category": "snack", "rating": 4.7, "spicyLevel": 2 }
-  ]
+    {
+      "id": "tteokbokki-classic",
+      "name": "Tteokbokki truyền thống",
+      "description": "Bánh gạo dai mềm trong sốt gochujang cay ngọt chuẩn vị Seoul.",
+      "price": 59000,
+      "image": "https://images.unsplash.com/photo-1635363638580-c2809d049eee?auto=format&fit=crop&w=900&q=85",
+      "category": "tteokbokki",
+      "rating": 4.9,
+      "featured": true,
+      "spicyLevel": 2
+    },
+    {
+      "id": "kimbap-bulgogi",
+      "name": "Kimbap bò Bulgogi",
+      "description": "Cơm cuộn rong biển với bò Bulgogi, trứng và rau củ tươi.",
+      "price": 69000,
+      "image": "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=900&q=85",
+      "category": "kimbap",
+      "rating": 4.8,
+      "featured": true,
+      "spicyLevel": 0
+    },
+    {
+      "id": "chicken-yangnyeom",
+      "name": "Gà sốt cay Yangnyeom",
+      "description": "Gà giòn phủ sốt cay ngọt đặc trưng, rắc mè rang thơm lừng.",
+      "price": 99000,
+      "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=85",
+      "category": "chicken",
+      "rating": 4.9,
+      "featured": true,
+      "spicyLevel": 2
+    },
+    {
+      "id": "bibimbap",
+      "name": "Cơm trộn Bibimbap",
+      "description": "Cơm nóng, rau củ theo mùa, trứng lòng đào và sốt gochujang.",
+      "price": 85000,
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85",
+      "category": "rice",
+      "rating": 4.8,
+      "featured": true,
+      "spicyLevel": 1
+    },
+    {
+      "id": "tteokbokki-cheese",
+      "name": "Tteokbokki phô mai",
+      "description": "Bánh gạo cay phủ lớp phô mai kéo sợi béo thơm.",
+      "price": 75000,
+      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85",
+      "category": "tteokbokki",
+      "rating": 4.8,
+      "featured": true,
+      "spicyLevel": 2
+    },
+    {
+      "id": "jajangmyeon",
+      "name": "Mì tương đen Jajangmyeon",
+      "description": "Mì sợi dai trộn sốt tương đen đậm vị và thịt heo mềm.",
+      "price": 89000,
+      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85",
+      "category": "noodles",
+      "rating": 4.7,
+      "featured": true,
+      "spicyLevel": 0
+    },
+    {
+      "id": "kimbap-tuna",
+      "name": "Kimbap cá ngừ",
+      "description": "Cá ngừ trộn mayo cuộn cùng cơm dẻo và rau củ giòn tươi.",
+      "price": 62000,
+      "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=85",
+      "category": "kimbap",
+      "rating": 4.6,
+      "spicyLevel": 0
+    },
+    {
+      "id": "chicken-honey",
+      "name": "Gà sốt mật ong",
+      "description": "Gà rán vàng giòn áo sốt mật ong tỏi nhẹ nhàng, thơm dịu.",
+      "price": 99000,
+      "image": "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85",
+      "category": "chicken",
+      "rating": 4.8,
+      "spicyLevel": 0
+    },
+    {
+      "id": "ramyeon-seafood",
+      "name": "Mì cay hải sản",
+      "description": "Mì Hàn Quốc với tôm, mực và nước dùng cay thơm nóng hổi.",
+      "price": 79000,
+      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85",
+      "category": "noodles",
+      "rating": 4.7,
+      "spicyLevel": 3
+    },
+    {
+      "id": "bulgogi-rice",
+      "name": "Cơm bò Bulgogi",
+      "description": "Thịt bò ướp lê Hàn xào mềm, ăn kèm cơm trắng và kimchi.",
+      "price": 89000,
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85",
+      "category": "rice",
+      "rating": 4.7,
+      "spicyLevel": 0
+    },
+    {
+      "id": "mandu",
+      "name": "Mandu nhân thịt",
+      "description": "Há cảo Hàn Quốc hấp mềm với nhân thịt heo và rau củ.",
+      "price": 55000,
+      "image": "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85",
+      "category": "snack",
+      "rating": 4.6,
+      "spicyLevel": 0
+    },
+    {
+      "id": "fishcake",
+      "name": "Chả cá Busan",
+      "description": "Chả cá xiên kiểu Busan trong nước dùng thanh ngọt.",
+      "price": 45000,
+      "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85",
+      "category": "snack",
+      "rating": 4.5,
+      "spicyLevel": 0
+    },
+    {
+      "id": "potato-cheese",
+      "name": "Khoai tây lắc phô mai",
+      "description": "Khoai tây vàng giòn lắc bột phô mai thơm béo.",
+      "price": 39000,
+      "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=85",
+      "category": "snack",
+      "rating": 4.6,
+      "spicyLevel": 0
+    },
+    {
+      "id": "banana-milk",
+      "name": "Sữa chuối Hàn Quốc",
+      "description": "Sữa chuối mát lạnh, vị ngọt dịu thân quen từ Seoul.",
+      "price": 29000,
+      "image": "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=900&q=85",
+      "category": "drinks",
+      "rating": 4.8,
+      "spicyLevel": 0
+    },
+    {
+      "id": "sikhye",
+      "name": "Nước gạo Sikhye",
+      "description": "Thức uống gạo truyền thống thanh mát, dùng ngon khi ướp lạnh.",
+      "price": 32000,
+      "image": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85",
+      "category": "drinks",
+      "rating": 4.5,
+      "spicyLevel": 0
+    },
+    {
+      "name": "Kimchi cải thảo",
+      "price": 39000,
+      "description": "Kimchi lên men vừa vị, giòn thơm và chuẩn phong cách Hàn.",
+      "category": "snack",
+      "rating": 4.7,
+      "image": "https://images.unsplash.com/photo-1583224994279-096be3c706f0?auto=format&fit=crop&w=900&q=85",
+      "spicyLevel": 2,
+      "id": "kimchi"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

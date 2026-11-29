@@ -10,11 +10,17 @@ import {
 // [GIỮ NGUYÊN] Tài khoản demo Admin gốc (đổi tên biến cho rõ nghĩa)
 const DEMO_ADMIN_USERNAME = "admin";
 const DEMO_ADMIN_PASSWORD = "seoulbite123";
+const ADMIN_PASSWORD_KEY = "seoul-bite-admin-password";
 const ROLE_STORAGE_KEY = "seoul-bite-role";
 
 // [THÊM MỚI] Key lưu phiên đăng nhập và danh sách tài khoản khách hàng trong localStorage
 const CUSTOMER_STORAGE_KEY = "seoul-bite-customer";
+const CUSTOMER_SESSION_KEY = "seoul-bite-customer-session";
 const CUSTOMERS_DB_KEY = "seoul-bite-customers-db";
+
+function getAdminPassword(): string {
+  return localStorage.getItem(ADMIN_PASSWORD_KEY) ?? DEMO_ADMIN_PASSWORD;
+}
 
 // [THÊM MỚI] Kiểu lưu trữ nội bộ có kèm mật khẩu để kiểm tra đăng nhập khách
 interface StoredCustomerAccount extends CustomerUser {
@@ -44,10 +50,22 @@ function getStoredCustomers(): StoredCustomerAccount[] {
 // [THÊM MỚI] Khôi phục phiên đăng nhập của khách hàng khi F5 trang
 function getInitialCustomer(): CustomerUser | null {
   try {
-    const raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(CUSTOMER_STORAGE_KEY) ??
+      sessionStorage.getItem(CUSTOMER_SESSION_KEY);
     return raw ? (JSON.parse(raw) as CustomerUser) : null;
   } catch {
     return null;
+  }
+}
+
+function persistCustomer(customer: CustomerUser, rememberMe: boolean): void {
+  if (rememberMe) {
+    localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(customer));
+    sessionStorage.removeItem(CUSTOMER_SESSION_KEY);
+  } else {
+    localStorage.removeItem(CUSTOMER_STORAGE_KEY);
+    sessionStorage.setItem(CUSTOMER_SESSION_KEY, JSON.stringify(customer));
   }
 }
 
@@ -76,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login: (username, password) => {
         if (
           username !== DEMO_ADMIN_USERNAME ||
-          password !== DEMO_ADMIN_PASSWORD
+          password !== getAdminPassword()
         ) {
           return false;
         }
@@ -89,7 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isCustomerLoggedIn,
       customer,
 
-      loginCustomer: (username, password) => {
+      loginCustomer: (username, password, rememberMe = true) => {
         const cleanUser = username.trim().toLowerCase();
         if (!cleanUser || !password) {
           return {
@@ -121,17 +139,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           address: found.address,
         };
 
-        localStorage.setItem(
-          CUSTOMER_STORAGE_KEY,
-          JSON.stringify(safeCustomer),
-        );
+        persistCustomer(safeCustomer, rememberMe);
         sessionStorage.setItem(ROLE_STORAGE_KEY, "customer");
         setCustomer(safeCustomer);
         setRole("customer");
         return { ok: true };
       },
 
-      registerCustomer: ({ name, username, password, phone, address }) => {
+      registerCustomer: ({ name, username, password, phone, address, rememberMe = true }) => {
         const cleanName = name.trim();
         const cleanUser = username.trim().toLowerCase();
 
@@ -175,10 +190,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           address: newAccount.address,
         };
 
-        localStorage.setItem(
-          CUSTOMER_STORAGE_KEY,
-          JSON.stringify(safeCustomer),
-        );
+        persistCustomer(safeCustomer, rememberMe);
         sessionStorage.setItem(ROLE_STORAGE_KEY, "customer");
         setCustomer(safeCustomer);
         setRole("customer");
@@ -194,7 +206,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             phone: payload.phone?.trim() ?? "",
             address: payload.address?.trim() ?? "",
           };
-          localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(updated));
+          persistCustomer(
+            updated,
+            localStorage.getItem(CUSTOMER_STORAGE_KEY) !== null,
+          );
 
           const list = getStoredCustomers().map((acc) =>
             acc.id === updated.id
@@ -211,10 +226,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         });
       },
 
+      changeCustomerPassword: (currentPassword, newPassword) => {
+        if (!customer) {
+          return { ok: false, message: "Vui lòng đăng nhập lại tài khoản." };
+        }
+        if (!currentPassword || !newPassword) {
+          return { ok: false, message: "Vui lòng nhập đầy đủ mật khẩu." };
+        }
+        if (newPassword.length < 3) {
+          return { ok: false, message: "Mật khẩu mới phải có ít nhất 3 ký tự." };
+        }
+
+        const customers = getStoredCustomers();
+        const account = customers.find((item) => item.id === customer.id);
+        if (!account || account.password !== currentPassword) {
+          return { ok: false, message: "Mật khẩu hiện tại chưa chính xác." };
+        }
+
+        const updatedCustomers = customers.map((item) =>
+          item.id === customer.id ? { ...item, password: newPassword } : item,
+        );
+        localStorage.setItem(CUSTOMERS_DB_KEY, JSON.stringify(updatedCustomers));
+        return { ok: true };
+      },
+
+      changeAdminPassword: (currentPassword, newPassword) => {
+        if (!currentPassword || !newPassword) {
+          return { ok: false, message: "Vui lòng nhập đầy đủ mật khẩu." };
+        }
+        if (newPassword.length < 3) {
+          return { ok: false, message: "Mật khẩu mới phải có ít nhất 3 ký tự." };
+        }
+        if (currentPassword !== getAdminPassword()) {
+          return { ok: false, message: "Mật khẩu hiện tại chưa chính xác." };
+        }
+        localStorage.setItem(ADMIN_PASSWORD_KEY, newPassword);
+        return { ok: true };
+      },
+
       // [CẬP NHẬT] Đăng xuất xóa cả session Admin lẫn localStorage của Khách hàng
       logout: () => {
         sessionStorage.removeItem(ROLE_STORAGE_KEY);
         localStorage.removeItem(CUSTOMER_STORAGE_KEY);
+        sessionStorage.removeItem(CUSTOMER_SESSION_KEY);
         setCustomer(null);
         setRole("customer");
       },

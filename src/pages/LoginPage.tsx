@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
 export default function LoginPage() {
@@ -11,6 +11,12 @@ export default function LoginPage() {
     registerCustomer,
   } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectAfterLogin =
+    typeof location.state?.from === "string" &&
+    location.state.from.startsWith("/")
+      ? location.state.from
+      : "/account";
 
   const [isRegister, setIsRegister] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -31,7 +37,7 @@ export default function LoginPage() {
   }
 
   if (isCustomerLoggedIn) {
-    return <Navigate to="/account" replace />;
+    return <Navigate to={redirectAfterLogin} replace />;
   }
 
   const toggleMode = (nextIsRegister: boolean) => {
@@ -56,9 +62,9 @@ export default function LoginPage() {
       return;
     }
 
-    const res = loginCustomer(cleanUsername, password);
+    const res = loginCustomer(cleanUsername, password, rememberMe);
     if (res.ok) {
-      navigate("/account", { replace: true });
+      navigate(redirectAfterLogin, { replace: true });
     } else {
       setError(res.message || "Tên đăng nhập hoặc mật khẩu chưa đúng.");
     }
@@ -77,7 +83,7 @@ export default function LoginPage() {
     });
 
     if (res.ok) {
-      navigate("/account", { replace: true });
+      navigate(redirectAfterLogin, { replace: true });
     } else {
       setError(res.message || "Đăng ký không thành công.");
     }

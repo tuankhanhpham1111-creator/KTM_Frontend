@@ -1,8 +1,7 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "../../context/useCart";
 import { useAuth } from "../../context/useAuth";
-import { useNavigate } from "react-router-dom";
 
 const navItems = [
   { to: "/", label: "Trang chủ" },
@@ -13,9 +12,38 @@ const navItems = [
 
 function Header() {
   const { itemCount } = useCart();
-  const { isAdmin, logout } = useAuth();
+  const { isAdmin, isCustomerLoggedIn, customer, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (
+        event.target instanceof Node &&
+        !accountMenuRef.current?.contains(event.target)
+      ) {
+        setAccountMenuOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setAccountMenuOpen(false);
+    };
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    setAccountMenuOpen(false);
+    logout();
+    navigate("/");
+  };
+
   return (
     <>
       <div className="top-note">
@@ -36,22 +64,61 @@ function Header() {
           </nav>
           <div className="nav-actions">
             {isAdmin ? (
-              <button
-                className="btn btn-outline-brand px-3"
-                type="button"
-                onClick={() => {
-                  logout();
-                  navigate("/");
-                }}
-              >
-                Đăng xuất
-              </button>
+              <>
+                <Link className="btn btn-outline-brand px-3" to="/admin">
+                  Trang quản trị
+                </Link>
+                <button
+                  className="btn btn-outline-brand px-3"
+                  type="button"
+                  onClick={handleLogout}
+                >
+                  Đăng xuất
+                </button>
+              </>
+            ) : isCustomerLoggedIn && customer ? (
+              <div className="account-menu" ref={accountMenuRef}>
+                <button
+                  className="account-menu-trigger"
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={accountMenuOpen}
+                  onClick={() => setAccountMenuOpen((open) => !open)}
+                >
+                  <span className="account-avatar" aria-hidden="true">
+                    {customer.name.trim().charAt(0).toLocaleUpperCase("vi-VN")}
+                  </span>
+                  <span className="account-menu-name">{customer.name}</span>
+                  <span aria-hidden="true">⌄</span>
+                </button>
+                {accountMenuOpen && (
+                  <div className="account-menu-dropdown" role="menu">
+                    <Link
+                      to="/account"
+                      role="menuitem"
+                      onClick={() => setAccountMenuOpen(false)}
+                    >
+                      Tài khoản
+                    </Link>
+                    <Link
+                      to="/account/password"
+                      role="menuitem"
+                      onClick={() => setAccountMenuOpen(false)}
+                    >
+                      Đổi mật khẩu
+                    </Link>
+                    <button type="button" role="menuitem" onClick={handleLogout}>
+                      Đăng xuất
+                    </button>
+                  </div>
+                )}
+              </div>
             ) : (
-              <Link className="admin-nav-link" to="/admin/login">
+              <Link className="admin-nav-link" to="/login">
                 Đăng nhập
               </Link>
             )}
-            <Link className="btn btn-brand px-3 px-lg-4" to="/menu">
+            <Link className="btn btn-brand px-3 px-lg-4 header-order-link" to="/menu">
               Đặt món
             </Link>
             <Link
@@ -87,6 +154,31 @@ function Header() {
         </div>
         {menuOpen && (
           <nav className="mobile-drawer" aria-label="Điều hướng di động">
+            {isAdmin && (
+              <Link
+                className="mobile-login-link"
+                to="/admin"
+                onClick={() => setMenuOpen(false)}
+              >
+                Trang quản trị
+              </Link>
+            )}
+            <Link
+              className="btn btn-brand mobile-order-link"
+              to="/menu"
+              onClick={() => setMenuOpen(false)}
+            >
+              Đặt món →
+            </Link>
+            {!isAdmin && !isCustomerLoggedIn && (
+              <Link
+                className="mobile-login-link"
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+              >
+                Đăng nhập
+              </Link>
+            )}
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
